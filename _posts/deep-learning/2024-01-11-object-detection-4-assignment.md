@@ -9,7 +9,7 @@ tags: 深度学习
 
 > Object Detection part IV: Label Assignment Strategies.
 
-**目标检测(Object Detection)**任务是指在图像中检测出可能存在的目标；包括定位和分类两个子任务：其中定位是指确定目标在图像中的具体位置，分类是确定目标的具体类别。给定图像$x$，检测器输出无序集合$\left\{(p_i,b_i,s_i)\right\}_{i=1}^{N}$，其中$p_i$是类别分布，$b_i=(x_i,y_i,w_i,h_i)$是边界框，$s_i$表示目标性或检测置信度。
+**目标检测(Object Detection)**任务是指在图像中检测出可能存在的目标；包括定位和分类两个子任务：其中定位是指确定目标在图像中的具体位置，分类是确定目标的具体类别。给定图像$x$，检测器输出无序集合$$\left\{(p_i,b_i,s_i)\right\}_{i=1}^{N}$$，其中$p_i$是类别分布，$b_i=(x_i,y_i,w_i,h_i)$是边界框，$s_i$表示目标性或检测置信度。
 
 本文是**目标检测**系列的第四篇。全系列分为以下四篇：
 - [I. 目标检测器](https://0809zheng.github.io/2024/01/08/object-detection-1-detectors.html)：介绍传统目标检测流程与深度学习目标检测器。
@@ -139,7 +139,7 @@ $$
 
 通过在线补充正样本，**HAMBox**为每个**GT**提供了更充分的监督信号，在**2019**年的**WIDER FACE**与**WIDER Pedestrian**挑战赛上均取得第一名的成绩。
 
-![](https://pub-c304ca0128b34bff97119b39961bc4f0.r2.dev/dl-objdet-084-hambox.jpg)
+![](https://pub-c304ca0128b34bff97119b39961bc4f0.r2.dev/dl-objdet-084-hambox.png)
 
 
 <a id="method-atss"></a>
@@ -297,7 +297,7 @@ $$
 \mathcal{L}=\frac{1}{\sum_{p_{lij}\in p^{+}}w_{lij}}\sum_{lij}w_{lij}\mathcal{L}_{lj}+\lambda \mathcal{L}_{\text{select-net}}
 $$
 
-其中$\mathcal{L}_{lj}$是锚点$p_{lij}$的**Focal**分类损失与**IoU**回归损失之和，$\lambda$平衡元选择网络的交叉熵损失。**SAPD**在**COCO**上取得了单模型单尺度$47.4\%$的**AP**。
+其中$$\mathcal{L}_{lj}$$是锚点$p_{lij}$的**Focal**分类损失与**IoU**回归损失之和，$\lambda$平衡元选择网络的交叉熵损失。**SAPD**在**COCO**上取得了单模型单尺度$47.4\%$的**AP**。
 
 
 <a id="method-tood"></a>
@@ -349,7 +349,7 @@ $$
 
 训练损失在正样本位置上计算分类损失与回归损失（回归损失包含**L1**损失与**IoU**损失），其余位置作为负样本只计算分类损失。最小代价一对一分配使被选中的位置获得显著高于其他位置的置信度：分类代价不断拉大正负样本的得分差距，模型因此能够直接输出唯一的预测。将该方法用于**RetinaNet**与**FCOS**后，在**COCO**上分别取得$37.5$与$38.9$**AP**；在拥挤场景数据集**CrowdHuman**上取得$90.8$**AP50**，且整个过程无需**NMS**。
 
-![](https://pub-c304ca0128b34bff97119b39961bc4f0.r2.dev/dl-objdet-086-onenet.jpg)
+![](https://pub-c304ca0128b34bff97119b39961bc4f0.r2.dev/dl-objdet-086-onenet.png)
 
 <a id="method-consistent-dual-assignments"></a>
 ### ⚪ **Consistent Dual Assignments**：训练一对多、推理一对一
@@ -361,5 +361,5 @@ $$
 
 两个头的损失结构相同，正样本只是数量不同，因此一对多分支提供的优化信号可以平滑地迁移到一对一分支。推理时丢弃一对多头，仅保留一对一头的输出，从而在不执行**NMS**的情况下保留稠密检测器的训练效率，同时获得低延迟的端到端检测。
 
-![](https://pub-c304ca0128b34bff97119b39961bc4f0.r2.dev/dl-objdet-087-cda.jpg)
+![](https://pub-c304ca0128b34bff97119b39961bc4f0.r2.dev/dl-objdet-087-cda.png)
 

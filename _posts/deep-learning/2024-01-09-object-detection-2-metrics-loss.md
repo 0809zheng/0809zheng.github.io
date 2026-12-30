@@ -9,7 +9,7 @@ tags: 深度学习
 
 > Object Detection part II: Evaluation Metrics and Loss Functions.
 
-**目标检测(Object Detection)**任务是指在图像中检测出可能存在的目标；包括定位和分类两个子任务：其中定位是指确定目标在图像中的具体位置，分类是确定目标的具体类别。给定图像$x$，检测器输出无序集合$\left\{(p_i,b_i,s_i)\right\}_{i=1}^{N}$，其中$p_i$是类别分布，$b_i=(x_i,y_i,w_i,h_i)$是边界框，$s_i$表示目标性或检测置信度。
+**目标检测(Object Detection)**任务是指在图像中检测出可能存在的目标；包括定位和分类两个子任务：其中定位是指确定目标在图像中的具体位置，分类是确定目标的具体类别。给定图像$x$，检测器输出无序集合$$\left\{(p_i,b_i,s_i)\right\}_{i=1}^{N}$$，其中$p_i$是类别分布，$b_i=(x_i,y_i,w_i,h_i)$是边界框，$s_i$表示目标性或检测置信度。
 
 本文是**目标检测**系列的第二篇。全系列分为以下四篇：
 - [I. 目标检测器](https://0809zheng.github.io/2024/01/08/object-detection-1-detectors.html)：介绍传统目标检测流程与深度学习目标检测器。
@@ -72,7 +72,6 @@ def IoU(pred, tar, epsilon=1e-12): # [n, 4]  (x1,y1,x2,y2)
     return inter_area / (pred_area + tar_area - inter_area + epsilon)
 ```
 
-</details>
 
 目标检测的常用评估指标包括准确率、召回率、**F-score**、准确率—召回率曲线**PR**、平均准确率**AP**、类别平均准确率**mAP**。
 
@@ -166,7 +165,7 @@ $$
 
 **COCO**的主指标记作$\operatorname{AP}@[.50:.05:.95]$：分别在$0.50,0.55,\ldots,0.95$这$10$个**IoU**阈值上计算各类别**AP**，再对阈值与类别平均。评测实现使用$101$个召回率采样点，并在默认主指标中限制每张图像最多$100$个检测结果。
 
-同时报告的$\operatorname{AP}_{50}$与$\operatorname{AP}_{75}$分别强调较宽松与较严格的定位，$\operatorname{AP}_S、\operatorname{AP}_M、\operatorname{AP}_L$按目标面积分析小、中、大对象，**AR**则衡量给定最大检测数下的平均召回率。
+同时报告的$$\operatorname{AP}_{50}$$与$$\operatorname{AP}_{75}$$分别强调较宽松与较严格的定位，$$\operatorname{AP}_S、\operatorname{AP}_M、\operatorname{AP}_L$$按目标面积分析小、中、大对象，**AR**则衡量给定最大检测数下的平均召回率。
 
 <a id="method-mean-average-precision-map"></a>
 ### ⚪ 类别平均准确率 mean Average Precision (mAP)
